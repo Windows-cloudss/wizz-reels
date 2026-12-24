@@ -53,11 +53,6 @@ const bg = `<svg class="bg" viewBox="0 0 1080 1350"><defs>
 
 const DISC = '<footer>Edukativni sadržaj, nije finansijski savjet. Prošli rezultati ne garantuju buduće.</footer>';
 
-const card = (cls, quote, txt, time) => `<div class="card ${cls}">
-<div class="q"><b>Wizz Trading · VIP</b><span>${quote}</span></div>
-<div class="ch"><svg viewBox="0 0 400 300">${chart(400, 300, 34, '#e8e8ea', '#c9a045')}</svg><i>TVOJ SCREENSHOT</i></div>
-<p>${txt}</p><div class="tm"><u>${time}</u></div></div>`;
-
 const pic = f => !fs.existsSync(path.join(__dirname, 'slike', f + '.jpg')) ? '' : `<img src="data:image/jpeg;base64,${fs.readFileSync(path.join(__dirname, 'slike', f + '.jpg')).toString('base64')}">`;
 const shot = (style, ...f) => `<div class="card s" style="${style}">${f.map(pic).join('')}</div>`;
 
@@ -85,6 +80,7 @@ section>.shade{position:absolute;inset:0;background:linear-gradient(#060505 0,#0
 .s{background:#000!important}
 .s img{display:block;width:100%}
 .btn{display:inline-block;margin-top:36px;background:#ffc130;color:#121212;font:800 42px Inter;padding:22px 44px;border-radius:60px}
+.card .cap{padding:20px 24px 24px;background:#1f1d27;font-size:27px;font-weight:500}
 .note{font-weight:500;font-size:32px;line-height:1.4;color:#e4dfd5}
 .a{left:66px;top:455px;transform:rotate(-3.5deg)}
 .b{right:66px;top:535px;transform:rotate(3deg)}
@@ -116,11 +112,11 @@ footer{bottom:300px}`;
 
 const html = story => `<meta charset="utf-8"><style>${css}${story ? storyCss : ''}</style>
 <section>${photoBg(0, story)}<div><h1>Ti vidiš rezultat.<br><em>Članovi vide ulaz.</em></h1>
-<div class="p">Pogledaj kako jedan trejd izgleda<br>iznutra, od analize do zatvaranja.</div>
-<div class="row"><div>XAUUSD <s>sell 0.00</s><small>0000.00 → 0000.00</small></div><div><b>0 000.00</b><small>datum i vrijeme</small></div></div></div>${DISC}</section>
-<section>${photoBg(1, story)}<div><h2>Ulaz, stop loss i cilj stižu<br><em>prije pokreta,</em> a ne kao<br>screenshot poslije njega.</h2></div>
-${card('a', 'Analiza i ulaz', 'Tvoja poruka kad ulaziš u trejd', '00:00')}
-${card('b', 'Isti trejd', 'Tvoja poruka kad se trejd zatvori', '00:00')}${DISC}</section>
+<div class="p">Pogledaj jedan trejd iznutra:<br>plan, ulaz i vođenje.</div>
+<div class="row"><div>XAUUSD <s>sell 1.25</s><small>3627.76 → 3600.36</small></div><div><b>+2 658.51 GBP</b><small>još otvoreno, 22.12. u 08:26</small></div></div></div>${DISC}</section>
+<section>${photoBg(1, story)}<div><h2>Ulaz, stop loss i cilj stižu<br><em>prije pokreta,</em> a ne kao<br>screenshot poslije njega.</h2><div class="note" style="margin-top:18px">Signal iz partnerske grupe, 21.12. u 15:54.</div></div>
+${shot('left:60px;top:440px;width:462px;padding-top:18px;background:linear-gradient(90deg,#33263a,#3a2e2c)!important;transform:rotate(-2.5deg)', 'signal')}
+${shot('right:56px;top:500px;width:430px;transform:rotate(2.5deg)', 'trejd').replace(/<\/div>$/, '<p class="cap">Sutradan u 08:26: pozicija je još otvorena, rezultat nije konačan.</p></div>')}${DISC}</section>
 <section>${photoBg(2, story)}<div><h2>Zatvoreni trejdovi<br><em>našeg člana.</em></h2></div>
 ${shot('left:210px;top:278px;width:660px;transform:rotate(-1.5deg)', 'historija', 'historija-poruka')}${DISC}</section>
 <section>${photoBg(3, story)}<div><h2>I kad smo u plusu,<br>pričamo o <em>riziku.</em></h2><div class="p">Poruka člana iz grupe:</div></div>
