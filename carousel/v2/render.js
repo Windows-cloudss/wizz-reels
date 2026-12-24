@@ -100,7 +100,7 @@ section>.shade{position:absolute;inset:0;background:linear-gradient(#060505 0,#0
 .tm u{text-decoration:none;display:inline-block;border:5px solid #ffc130;border-radius:50%;padding:7px 18px}`;
 
 // Pozadine po slajdu: [foto, sirina i top za 4:5, sirina i top za story]. Bez fotografije ostaje crtana pozadina.
-const PHOTOS = [['noc', 1080, -240, 1080, 0], ['ispred', 1080, 320, 1316, 480], ['unutra', 1080, 0, 1440, 0], ['noc', 1080, 0, 1080, 270], ['ispred', 1080, 320, 1316, 480], ['unutra', 1080, 0, 1440, 0], ['ispred', 1080, 200, 1316, 300]];
+const PHOTOS = [['noc', 1080, -240, 1080, 0], ['ispred', 1080, 320, 1316, 480], ['unutra', 1080, 0, 1440, 0], ['noc', 1080, 0, 1080, 270], ['ispred', 1080, 320, 1316, 480], ['ispred', 1080, 200, 1316, 300]];
 function photoBg(i, story) {
   const [n, w45, t45, wS, tS] = PHOTOS[i], f = path.join(__dirname, 'slike', `foto-${n}.jpg`);
   if (!fs.existsSync(f)) return bg;
@@ -126,10 +126,7 @@ ${shot('left:100px;top:430px;width:880px;transform:rotate(-1.5deg)', 'isti-trade
 ${shot('left:235px;top:380px;width:610px;transform:rotate(1.5deg)', 'historija', 'historija-poruka')}${DISC}</section>
 <section>${photoBg(4, story)}<div><h1>Najvažnija<br><em>poruka.</em></h1></div>
 ${shot('left:100px;top:410px;width:880px;transform:rotate(1.5deg)', 'rizik')}${DISC}</section>
-<section>${photoBg(5, story)}<div><h1>Kako je<br><em>završilo?</em></h1></div>
-${shot('left:80px;top:400px;width:430px;transform:rotate(-2.5deg)', 'otvorena2')}
-${shot('right:80px;top:385px;width:405px;transform:rotate(2.5deg)', 'otvorena1', 'otvorena1-poruka')}${DISC}</section>
-<section>${photoBg(6, story)}<div><h1>Ostatak je<br><em>unutra.</em></h1>
+<section>${photoBg(5, story)}<div><h1>Ostatak je<br><em>unutra.</em></h1>
 <div class="p big">5 dana besplatno.</div>
 ${story ? '<div class="go">Uđi<svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="#ffc130" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22C58 14 88 42 86 104M60 80L86 106L110 78"/></svg></div>' : '<div class="btn">Link je u bio</div>'}</div>${DISC}</section>`;
 
