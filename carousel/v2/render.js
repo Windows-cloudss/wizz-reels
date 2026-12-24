@@ -96,7 +96,7 @@ section>.shade{position:absolute;inset:0;background:linear-gradient(#060505 0,#0
 .tm u{text-decoration:none;display:inline-block;border:5px solid #ffc130;border-radius:50%;padding:7px 18px}`;
 
 // Pozadine po slajdu: [foto, sirina i top za 4:5, sirina i top za story]. Bez fotografije ostaje crtana pozadina.
-const PHOTOS = [['noc', 1080, -240, 1080, 0], ['ispred', 1080, 320, 1316, 400], ['unutra', 1080, 0, 1440, 0], ['ispred', 1080, 320, 1316, 480], ['noc', 1080, 0, 1080, 270], ['ispred', 1080, 190, 1316, 270]];
+const PHOTOS = [['noc', 1080, -240, 1080, 0], ['ispred', 1080, 320, 1316, 400], ['unutra', 1080, 0, 1440, 0], ['noc', 1080, 0, 1080, 270], ['ispred', 1080, 320, 1316, 480], ['unutra', 1080, 0, 1440, 0], ['ispred', 1080, 190, 1316, 270]];
 function photoBg(i, story) {
   const [n, w45, t45, wS, tS] = PHOTOS[i], f = path.join(__dirname, 'slike', `foto-${n}.jpg`);
   if (!fs.existsSync(f)) return bg;
@@ -118,14 +118,16 @@ const html = story => `<meta charset="utf-8"><style>${css}${story ? storyCss : '
 <section>${photoBg(1, story)}<div><h2>Ova poruka je stigla<br>u <em>15:54.</em></h2><div class="note" style="margin-top:18px">Ulaz, stop loss i targeti, sve na jednom mjestu.<br>Signal je iz partnerske grupe, 21.12.</div></div>
 ${shot('left:60px;top:440px;width:462px;padding-top:18px;background:linear-gradient(90deg,#33263a,#3a2e2c)!important;transform:rotate(-2.5deg)', 'signal')}
 ${shot('right:56px;top:500px;width:430px;transform:rotate(2.5deg)', 'trejd').replace(/<\/div>$/, '<p class="cap">Sutradan ujutro, 08:26. Zatvorili smo ga na 3600.</p></div>')}${DISC}</section>
-<section>${photoBg(2, story)}<div><h2>Član nam je ovo poslao<br><em>23. decembra.</em></h2></div>
+<section>${photoBg(2, story)}<div><h2>Član je isti trade<br>zatvorio na <em>3612.</em></h2><div class="p">Ušao je na 3627, isto 21.12.</div></div>
+${shot('left:100px;top:430px;width:880px;transform:rotate(-1.5deg)', 'isti-trade')}${DISC}</section>
+<section>${photoBg(3, story)}<div><h2>Isti član, dva dana<br>kasnije, <em>23.12.</em></h2></div>
 ${shot('left:210px;top:278px;width:660px;transform:rotate(-1.5deg)', 'historija', 'historija-poruka')}${DISC}</section>
-<section>${photoBg(3, story)}<div><h2>Ova poruka mi je<br><em>najdraža.</em></h2><div class="p">U plusu je, a ostale podsjeća na rizik.</div></div>
+<section>${photoBg(4, story)}<div><h2>Ova poruka mi je<br><em>najdraža.</em></h2><div class="p">U plusu je, a ostale podsjeća na rizik.</div></div>
 ${shot('left:100px;top:425px;width:880px;transform:rotate(1.5deg)', 'rizik')}${DISC}</section>
-<section>${photoBg(4, story)}<div><h2>Ova dva su tad<br>još <em>bila otvorena.</em></h2><div class="note" style="margin-top:22px">Članovi su ih slikali dok su trajali,<br>pa ovo nije konačan iznos.</div></div>
+<section>${photoBg(5, story)}<div><h2>Ova dva su tad<br>još <em>bila otvorena.</em></h2><div class="note" style="margin-top:22px">Dva člana, svako sa svojim tradeom. Slikano<br>dok je trajalo, pa ovo nije konačan iznos.</div></div>
 ${shot('left:70px;top:415px;width:445px;transform:rotate(-2.5deg)', 'otvorena2')}
 ${shot('right:70px;top:395px;width:425px;transform:rotate(2.5deg)', 'otvorena1', 'otvorena1-poruka')}${DISC}</section>
-<section>${photoBg(5, story)}<div><h1>Dođi 5 dana<br><em>besplatno.</em></h1>
+<section>${photoBg(6, story)}<div><h1>Dođi 5 dana<br><em>besplatno.</em></h1>
 <div class="p">Dobiješ sve što i mi u VIP-u. Ako ti ne<br>odgovara, samo istekne i to je to.</div>
 ${story ? '<div class="go">Klikni ovdje<svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="#ffc130" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22C58 14 88 42 86 104M60 80L86 106L110 78"/></svg></div>' : '<div class="btn">Link je u bio</div>'}</div>${DISC}</section>`;
 
