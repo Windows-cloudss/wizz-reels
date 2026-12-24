@@ -126,7 +126,7 @@ ${shot('left:100px;top:425px;width:880px;transform:rotate(1.5deg)', 'rizik')}${D
 ${shot('left:70px;top:415px;width:445px;transform:rotate(-2.5deg)', 'otvorena2')}
 ${shot('right:70px;top:395px;width:425px;transform:rotate(2.5deg)', 'otvorena1', 'otvorena1-poruka')}${DISC}</section>
 <section>${photoBg(5, story)}<div><h1>Sljedeći trejd<br>gledaj <em>iznutra.</em></h1>
-<div class="p">VIP je 5 dana <em>besplatan.</em> Vidi ulaz,<br>stop loss i ciljeve, pa odluči.</div>
+<div class="p">5 dana <em>besplatno</em>, sve što dobija i VIP.<br>Proba sama istekne, bez obaveze.</div>
 ${story ? '<div class="go">Uđi ovdje<svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="#ffc130" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22C58 14 88 42 86 104M60 80L86 106L110 78"/></svg></div>' : '<div class="btn">Kreni besplatno, link u bio</div>'}</div>${DISC}</section>`;
 
 (async () => {
