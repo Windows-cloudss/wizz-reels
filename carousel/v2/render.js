@@ -92,7 +92,14 @@ section>.card{position:absolute;width:440px;background:#1f1d27;border-radius:24p
 .tm{text-align:right;padding:4px 26px 22px;color:#b8b5c4;font-size:25px}
 .tm u{text-decoration:none;display:inline-block;border:5px solid #ffc130;border-radius:50%;padding:7px 18px}`;
 
-const html = `<meta charset="utf-8"><style>${css}</style>
+// Story 9:16: vrh i dno ostaju slobodni za Instagram interfejs.
+const storyCss = `section{height:1920px;padding-top:280px;background:#0a0807}
+.bg{inset:auto;left:0;top:400px;width:1080px;height:1350px;-webkit-mask-image:linear-gradient(transparent,#000 25%,#000 88%,transparent)}
+section>.card{margin-top:205px;scale:1.1;transform-origin:top center}
+section:has(.card~.card)>.card{margin-top:215px;scale:1}
+footer{bottom:300px}`;
+
+const html = story => `<meta charset="utf-8"><style>${css}${story ? storyCss : ''}</style>
 <section>${bg}<div><h1>Ti vidiš rezultat.<br><em>Članovi vide ulaz.</em></h1>
 <div class="p">Pogledaj kako jedan trejd izgleda<br>iznutra, od analize do zatvaranja.</div>
 <div class="row"><div>XAUUSD <s>sell 0.00</s><small>0000.00 → 0000.00</small></div><div><b>0 000.00</b><small>datum i vrijeme</small></div></div></div>${DISC}</section>
@@ -109,10 +116,13 @@ ${shot('right:70px;top:395px;width:425px;transform:rotate(2.5deg)', 'otvorena1',
 
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({viewport: {width: 1080, height: 1350}});
-  await p.setContent(html);
-  await p.evaluate(() => document.fonts.ready);
-  let i = 0;
-  for (const e of await p.$$('section')) await e.screenshot({path: path.join(__dirname, `${++i}.png`)});
+  for (const story of [false, true]) {
+    const p = await b.newPage({viewport: {width: 1080, height: story ? 1920 : 1350}});
+    await p.setContent(html(story));
+    await p.evaluate(() => document.fonts.ready);
+    let i = 0;
+    for (const e of await p.$$('section')) await e.screenshot({path: path.join(__dirname, `${story ? 'story-' : ''}${++i}.png`)});
+    await p.close();
+  }
   await b.close();
 })();
