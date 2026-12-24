@@ -120,7 +120,7 @@ const html = story => `<meta charset="utf-8"><style>${css}${story ? storyCss : '
 <div class="row"><div>XAUUSD <s>sell</s><small><span class="hid">0000.00</span> → <span class="hid">0000.00</span></small></div><div><b>+3 425.00 USD</b><small>zatvoreno</small></div></div></div>${DISC}</section>
 <section>${photoBg(1, story)}<div><h1>Ovo je stiglo<br>u <em>grupu.</em></h1></div>
 ${shot('left:270px;top:385px;width:540px;transform:rotate(-2deg);padding-top:18px;background:linear-gradient(90deg,#33263a,#3a2e2c)!important', 'signal-skriveno')}${DISC.replace('<footer>', '<footer>Signal iz partnerske grupe. ')}</section>
-<section>${photoBg(2, story)}<div><h1>Teško, ali<br><em>+113.46 $</em></h1></div>
+<section>${photoBg(2, story)}<div><h1>Isti signal.<br><em>I član u plusu.</em></h1></div>
 ${shot('left:100px;top:430px;width:880px;transform:rotate(-1.5deg)', 'isti-trade')}${DISC}</section>
 <section>${photoBg(3, story)}<div><h1>Član u plusu<br><em>+294.03 $</em></h1></div>
 ${shot('left:235px;top:380px;width:610px;transform:rotate(1.5deg)', 'historija', 'historija-poruka')}${DISC}</section>
