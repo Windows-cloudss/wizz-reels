@@ -116,8 +116,8 @@ section:has(.card~.card)>.card{margin-top:215px;scale:1}
 footer{bottom:70px}`;
 
 const html = story => `<meta charset="utf-8"><style>${css}${story ? storyCss : ''}</style>
-<section>${photoBg(0, story)}<div><h1>Ušli smo na<br><em>3627.</em></h1>
-<div class="row"><div>XAUUSD <s>sell</s><small>3627.76 → <span class="hid">3600.00</span></small></div><div><b class="hid">+2 658.51 GBP</b><small>zatvoreno</small></div></div></div>${DISC}</section>
+<section>${photoBg(0, story)}<div><h1>Jedan trade.<br><em>+3425 $</em></h1>
+<div class="row"><div>XAUUSD <s>sell</s><small><span class="hid">0000.00</span> → <span class="hid">0000.00</span></small></div><div><b>+3 425.00 USD</b><small>zatvoreno</small></div></div></div>${DISC}</section>
 <section>${photoBg(1, story)}<div><h1>Ovo je stiglo<br>u <em>grupu.</em></h1></div>
 ${shot('left:270px;top:385px;width:540px;transform:rotate(-2deg);padding-top:18px;background:linear-gradient(90deg,#33263a,#3a2e2c)!important', 'signal-skriveno')}${DISC.replace('<footer>', '<footer>Signal iz partnerske grupe. ')}</section>
 <section>${photoBg(2, story)}<div><h1>Teško, ali<br><em>+113.46 $</em></h1></div>
