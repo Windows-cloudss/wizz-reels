@@ -112,22 +112,22 @@ section:has(.card~.card)>.card{margin-top:215px;scale:1}
 footer{bottom:300px}`;
 
 const html = story => `<meta charset="utf-8"><style>${css}${story ? storyCss : ''}</style>
-<section>${photoBg(0, story)}<div><h1>Ti vidiš rezultat.<br><em>Članovi vide ulaz.</em></h1>
-<div class="p">Pogledaj jedan trejd iznutra:<br>plan, ulaz i vođenje.</div>
+<section>${photoBg(0, story)}<div><h1>Prodali smo zlato<br>na <em>3627.</em></h1>
+<div class="p">Zatvorili smo na 3600. Evo kako je<br>to izgledalo u grupi.</div>
 <div class="row"><div>XAUUSD <s>sell 1.25</s><small>3627.76 → 3600, zatvoreno</small></div><div><b>+2 658.51 GBP</b><small>stanje 22.12. u 08:26</small></div></div></div>${DISC}</section>
-<section>${photoBg(1, story)}<div><h2>Ulaz, stop loss i cilj stižu<br><em>prije pokreta,</em> a ne kao<br>screenshot poslije njega.</h2><div class="note" style="margin-top:18px">Signal iz partnerske grupe, 21.12. u 15:54.</div></div>
+<section>${photoBg(1, story)}<div><h2>Ova poruka je stigla<br>u <em>15:54.</em></h2><div class="note" style="margin-top:18px">Ulaz, stop loss i targeti, sve na jednom mjestu.<br>Signal je iz partnerske grupe, 21.12.</div></div>
 ${shot('left:60px;top:440px;width:462px;padding-top:18px;background:linear-gradient(90deg,#33263a,#3a2e2c)!important;transform:rotate(-2.5deg)', 'signal')}
-${shot('right:56px;top:500px;width:430px;transform:rotate(2.5deg)', 'trejd').replace(/<\/div>$/, '<p class="cap">Sutradan u 08:26. Trejd je zatim zatvoren na 3600.</p></div>')}${DISC}</section>
-<section>${photoBg(2, story)}<div><h2>Zatvoreni trejdovi<br><em>našeg člana.</em></h2></div>
+${shot('right:56px;top:500px;width:430px;transform:rotate(2.5deg)', 'trejd').replace(/<\/div>$/, '<p class="cap">Sutradan ujutro, 08:26. Zatvorili smo ga na 3600.</p></div>')}${DISC}</section>
+<section>${photoBg(2, story)}<div><h2>Član nam je ovo poslao<br><em>23. decembra.</em></h2></div>
 ${shot('left:210px;top:278px;width:660px;transform:rotate(-1.5deg)', 'historija', 'historija-poruka')}${DISC}</section>
-<section>${photoBg(3, story)}<div><h2>I kad smo u plusu,<br>pričamo o <em>riziku.</em></h2><div class="p">Poruka člana iz grupe:</div></div>
+<section>${photoBg(3, story)}<div><h2>Ova poruka mi je<br><em>najdraža.</em></h2><div class="p">U plusu je, a ostale podsjeća na rizik.</div></div>
 ${shot('left:100px;top:425px;width:880px;transform:rotate(1.5deg)', 'rizik')}${DISC}</section>
-<section>${photoBg(4, story)}<div><h2>Plan se prati i <em>dok<br>je trejd otvoren.</em></h2><div class="note" style="margin-top:22px">Pozicije su bile otvorene u trenutku slanja,<br>pa ovo nisu konačni rezultati.</div></div>
+<section>${photoBg(4, story)}<div><h2>Ova dva su tad<br>još <em>bila otvorena.</em></h2><div class="note" style="margin-top:22px">Članovi su ih slikali dok su trajali,<br>pa ovo nije konačan iznos.</div></div>
 ${shot('left:70px;top:415px;width:445px;transform:rotate(-2.5deg)', 'otvorena2')}
 ${shot('right:70px;top:395px;width:425px;transform:rotate(2.5deg)', 'otvorena1', 'otvorena1-poruka')}${DISC}</section>
-<section>${photoBg(5, story)}<div><h1>Sljedeći trejd<br>gledaj <em>iznutra.</em></h1>
-<div class="p">5 dana <em>besplatno</em>, sve što dobija i VIP.<br>Proba sama istekne, bez obaveze.</div>
-${story ? '<div class="go">Uđi ovdje<svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="#ffc130" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22C58 14 88 42 86 104M60 80L86 106L110 78"/></svg></div>' : '<div class="btn">Kreni besplatno, link u bio</div>'}</div>${DISC}</section>`;
+<section>${photoBg(5, story)}<div><h1>Dođi 5 dana<br><em>besplatno.</em></h1>
+<div class="p">Dobiješ sve što i mi u VIP-u. Ako ti ne<br>odgovara, samo istekne i to je to.</div>
+${story ? '<div class="go">Klikni ovdje<svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="#ffc130" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22C58 14 88 42 86 104M60 80L86 106L110 78"/></svg></div>' : '<div class="btn">Link je u bio</div>'}</div>${DISC}</section>`;
 
 (async () => {
   const b = await chromium.launch();
