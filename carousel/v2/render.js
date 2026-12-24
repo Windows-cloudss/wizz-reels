@@ -79,6 +79,7 @@ section>.card{position:absolute;width:440px;background:#1f1d27;border-radius:24p
 section>.shade{position:absolute;inset:0;background:linear-gradient(#060505 0,#060505e0 24%,#06050566 48%,#06050500 62%,#06050530 82%,#060505cc)}
 .s{background:#000!important}
 .s img{display:block;width:100%}
+.go{display:flex;align-items:flex-start;gap:20px;margin-top:34px;font:800 50px/1.2 'Inter Display',Inter;color:#ffc130}
 .btn{display:inline-block;margin-top:36px;background:#ffc130;color:#121212;font:800 42px Inter;padding:22px 44px;border-radius:60px}
 .card .cap{padding:20px 24px 24px;background:#1f1d27;font-size:27px;font-weight:500}
 .note{font-weight:500;font-size:32px;line-height:1.4;color:#e4dfd5}
@@ -124,9 +125,9 @@ ${shot('left:100px;top:425px;width:880px;transform:rotate(1.5deg)', 'rizik')}${D
 <section>${photoBg(4, story)}<div><h2>Plan se prati i <em>dok<br>je trejd otvoren.</em></h2><div class="note" style="margin-top:22px">Pozicije su bile otvorene u trenutku slanja,<br>pa ovo nisu konačni rezultati.</div></div>
 ${shot('left:70px;top:415px;width:445px;transform:rotate(-2.5deg)', 'otvorena2')}
 ${shot('right:70px;top:395px;width:425px;transform:rotate(2.5deg)', 'otvorena1', 'otvorena1-poruka')}${DISC}</section>
-<section>${photoBg(5, story)}<div><h1>Probaj VIP<br><em>5 dana besplatno.</em></h1>
-<div class="p">Uđi, prati i procijeni.</div>
-${story ? '<div class="p">Klikni na link ispod:</div>' : '<div class="btn">Link u bio</div>'}</div>${DISC}</section>`;
+<section>${photoBg(5, story)}<div><h1>Sljedeći trejd<br>gledaj <em>iznutra.</em></h1>
+<div class="p">VIP je 5 dana <em>besplatan.</em> Vidi ulaz,<br>stop loss i ciljeve, pa odluči.</div>
+${story ? '<div class="go">Uđi ovdje<svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="#ffc130" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22C58 14 88 42 86 104M60 80L86 106L110 78"/></svg></div>' : '<div class="btn">Kreni besplatno, link u bio</div>'}</div>${DISC}</section>`;
 
 (async () => {
   const b = await chromium.launch();
