@@ -64,7 +64,7 @@ section>div{position:relative}
 h1{font:800 88px/1.08 'Inter Display',Inter;letter-spacing:-3px}
 h2{font:800 66px/1.14 'Inter Display',Inter;letter-spacing:-2px}
 em{font-style:normal;color:#ffc130}
-.p{font-weight:600;font-size:42px;line-height:1.35;letter-spacing:-.8px;margin-top:30px}
+.p{font-weight:600;font-size:37px;line-height:1.38;letter-spacing:-.6px;margin-top:26px}
 footer{position:absolute;left:84px;bottom:44px;font-size:23px;font-weight:500;color:#f1ede6;text-shadow:0 0 10px #000,0 0 4px #000}
 .row{margin-top:56px;background:#050506f2;border:1px solid #2b2824;border-left:7px solid #3fae5a;border-radius:16px;padding:26px 32px;display:flex;justify-content:space-between;font-size:36px;font-weight:600}
 .row small{display:block;font-size:27px;font-weight:400;color:#a7a7ad;margin-top:10px}
@@ -82,6 +82,7 @@ section>.shade{position:absolute;inset:0;background:linear-gradient(#060505 0,#0
 .go{display:flex;align-items:flex-start;gap:20px;margin-top:34px;font:800 50px/1.2 'Inter Display',Inter;color:#ffc130}
 .btn{display:inline-block;margin-top:36px;background:#ffc130;color:#121212;font:800 42px Inter;padding:22px 44px;border-radius:60px}
 .card .cap{padding:20px 24px 24px;background:#1f1d27;font-size:27px;font-weight:500}
+.p,.note{text-wrap:balance}
 .note{font-weight:500;font-size:32px;line-height:1.4;color:#e4dfd5}
 .a{left:66px;top:455px;transform:rotate(-3.5deg)}
 .b{right:66px;top:535px;transform:rotate(3deg)}
@@ -96,7 +97,7 @@ section>.shade{position:absolute;inset:0;background:linear-gradient(#060505 0,#0
 .tm u{text-decoration:none;display:inline-block;border:5px solid #ffc130;border-radius:50%;padding:7px 18px}`;
 
 // Pozadine po slajdu: [foto, sirina i top za 4:5, sirina i top za story]. Bez fotografije ostaje crtana pozadina.
-const PHOTOS = [['noc', 1080, -240, 1080, 0], ['ispred', 1080, 320, 1316, 400], ['unutra', 1080, 0, 1440, 0], ['noc', 1080, 0, 1080, 270], ['ispred', 1080, 320, 1316, 480], ['unutra', 1080, 0, 1440, 0], ['ispred', 1080, 190, 1316, 270]];
+const PHOTOS = [['noc', 1080, -240, 1080, 0], ['ispred', 1080, 320, 1316, 400], ['unutra', 1080, 0, 1440, 0], ['noc', 1080, 0, 1080, 270], ['ispred', 1080, 320, 1316, 480], ['unutra', 1080, 0, 1440, 0], ['noc', 1080, 0, 1080, 270], ['ispred', 1080, 200, 1316, 300]];
 function photoBg(i, story) {
   const [n, w45, t45, wS, tS] = PHOTOS[i], f = path.join(__dirname, 'slike', `foto-${n}.jpg`);
   if (!fs.existsSync(f)) return bg;
@@ -113,23 +114,27 @@ footer{bottom:300px}`;
 
 const html = story => `<meta charset="utf-8"><style>${css}${story ? storyCss : ''}</style>
 <section>${photoBg(0, story)}<div><h1>Prodali smo zlato<br>na <em>3627.</em></h1>
-<div class="p">Zatvorili smo na 3600. Evo kako je<br>to izgledalo u grupi.</div>
-<div class="row"><div>XAUUSD <s>sell 1.25</s><small>3627.76 → 3600, zatvoreno</small></div><div><b>+2 658.51 GBP</b><small>stanje 22.12. u 08:26</small></div></div></div>${DISC}</section>
-<section>${photoBg(1, story)}<div><h2>Ova poruka je stigla<br>u <em>15:54.</em></h2><div class="note" style="margin-top:18px">Ulaz, stop loss i targeti, sve na jednom mjestu.<br>Signal je iz partnerske grupe, 21.12.</div></div>
-${shot('left:60px;top:440px;width:462px;padding-top:18px;background:linear-gradient(90deg,#33263a,#3a2e2c)!important;transform:rotate(-2.5deg)', 'signal')}
-${shot('right:56px;top:500px;width:430px;transform:rotate(2.5deg)', 'trejd').replace(/<\/div>$/, '<p class="cap">Sutradan ujutro, 08:26. Zatvorili smo ga na 3600.</p></div>')}${DISC}</section>
-<section>${photoBg(2, story)}<div><h2>Član je isti trade<br>zatvorio na <em>3612.</em></h2><div class="p">Ušao je na 3627, isto 21.12.</div></div>
-${shot('left:100px;top:430px;width:880px;transform:rotate(-1.5deg)', 'isti-trade')}${DISC}</section>
-<section>${photoBg(3, story)}<div><h2>Isti član, dva dana<br>kasnije, <em>23.12.</em></h2></div>
-${shot('left:210px;top:278px;width:660px;transform:rotate(-1.5deg)', 'historija', 'historija-poruka')}${DISC}</section>
-<section>${photoBg(4, story)}<div><h2>Ova poruka mi je<br><em>najdraža.</em></h2><div class="p">U plusu je, a ostale podsjeća na rizik.</div></div>
-${shot('left:100px;top:425px;width:880px;transform:rotate(1.5deg)', 'rizik')}${DISC}</section>
-<section>${photoBg(5, story)}<div><h2>Ova dva su tad<br>još <em>bila otvorena.</em></h2><div class="note" style="margin-top:22px">Dva člana, svako sa svojim tradeom. Slikano<br>dok je trajalo, pa ovo nije konačan iznos.</div></div>
-${shot('left:70px;top:415px;width:445px;transform:rotate(-2.5deg)', 'otvorena2')}
-${shot('right:70px;top:395px;width:425px;transform:rotate(2.5deg)', 'otvorena1', 'otvorena1-poruka')}${DISC}</section>
-<section>${photoBg(6, story)}<div><h1>Dođi 5 dana<br><em>besplatno.</em></h1>
-<div class="p">Dobiješ sve što i mi u VIP-u. Ako ti ne<br>odgovara, samo istekne i to je to.</div>
-${story ? '<div class="go">Klikni ovdje<svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="#ffc130" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22C58 14 88 42 86 104M60 80L86 106L110 78"/></svg></div>' : '<div class="btn">Link je u bio</div>'}</div>${DISC}</section>`;
+<div class="p">Nije išlo pravo dole. Cijena se par puta vratila skoro do ulaza i trebalo je to izdržati. Zatvorili smo na 3600.</div>
+<div class="row"><div>XAUUSD <s>sell 1.25</s><small>3627.76 → 3600, zatvoreno</small></div><div><b>+2 658.51 GBP</b><small>stanje prije zatvaranja</small></div></div></div>${DISC}</section>
+<section>${photoBg(1, story)}<div><h2>Ovako to stigne<br>u <em>grupu.</em></h2><div class="note" style="margin-top:18px">Ulaz, stop loss i targeti, sve u jednoj poruci. Prije nego što klikneš, znaš gdje ulaziš i gdje izlaziš ako krene po zlu. Ovaj signal je iz partnerske grupe.</div></div>
+${shot('left:60px;top:455px;width:452px;padding-top:18px;background:linear-gradient(90deg,#33263a,#3a2e2c)!important;transform:rotate(-2.5deg)', 'signal')}
+${shot('right:56px;top:505px;width:425px;transform:rotate(2.5deg)', 'trejd').replace(/<\/div>$/, '<p class="cap">Ovako je izgledalo sutradan ujutro, prije nego što smo zatvorili.</p></div>')}${DISC}</section>
+<section>${photoBg(2, story)}<div><h2>Član je isti trade<br>zatvorio na <em>3612.</em></h2><div class="p">Ušao je skoro na istoj cijeni kao mi, a izašao malo ranije. Nije mu bilo lako, to i sam kaže, ali je ostao u plusu.</div></div>
+${shot('left:100px;top:490px;width:880px;transform:rotate(-1.5deg)', 'isti-trade')}${DISC}</section>
+<section>${photoBg(3, story)}<div><h2>Isti član,<br><em>koji dan kasnije.</em></h2><div class="p">Radio je i kupovinu i prodaju. Kad je završio, napisao je „A sada pauza“ i to je to za taj dan.</div></div>
+${shot('left:255px;top:425px;width:570px;transform:rotate(-1.5deg)', 'historija', 'historija-poruka')}${DISC}</section>
+<section>${photoBg(4, story)}<div><h2>Ova poruka mi je<br><em>najdraža.</em></h2><div class="p">Čovjek je u plusu i zadovoljan, a odmah i ostale podsjeti da paze na rizik. Volio bih da nas je više takvih.</div></div>
+${shot('left:100px;top:485px;width:880px;transform:rotate(1.5deg)', 'rizik')}${DISC}</section>
+<section>${photoBg(5, story)}<div><h2>Ova dva su tad<br>još <em>bila otvorena.</em></h2><div class="note" style="margin-top:22px">Dva člana, svako sa svojim tradeom. Slikali su dok je još trajalo, pa ovo nije konačan iznos. Nekad ode po planu, a nekad i ne ode.</div></div>
+${shot('left:80px;top:455px;width:415px;transform:rotate(-2.5deg)', 'otvorena2')}
+${shot('right:80px;top:445px;width:390px;transform:rotate(2.5deg)', 'otvorena1', 'otvorena1-poruka')}${DISC}</section>
+<section>${photoBg(6, story)}<div><h1>Zato nam grupa<br><em>toliko znači.</em></h1>
+<div class="p">Trading zna biti usamljen. Sjediš pred grafikonom i nemaš koga pitati da li dobro vidiš.</div>
+<div class="p">U grupi pošalješ šta radiš, vidiš kako drugi razmišljaju i neko te na vrijeme podsjeti na rizik.</div>
+<div class="p">Bude i plusa i minusa, ali je lakše kad nisi sam u tome.</div></div>${DISC}</section>
+<section>${photoBg(7, story)}<div><h1>Uđi i pogledaj<br><em>kako radimo.</em></h1>
+<div class="p">Prvih 5 dana je besplatno i dobiješ sve što i mi u <span style="white-space:nowrap">VIP-u</span>. Ako ti se svidi, ostaneš. Ako ne, samo istekne i nikom ništa.</div>
+${story ? '<div class="go">Uđi u grupu<svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="#ffc130" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22C58 14 88 42 86 104M60 80L86 106L110 78"/></svg></div>' : '<div class="btn">Link je u bio</div>'}</div>${DISC}</section>`;
 
 (async () => {
   const b = await chromium.launch();
