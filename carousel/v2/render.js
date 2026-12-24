@@ -120,15 +120,15 @@ const html = story => `<meta charset="utf-8"><style>${css}${story ? storyCss : '
 <div class="row"><div>XAUUSD <s>sell</s><small>3627.76 → <span class="hid">3600.00</span></small></div><div><b class="hid">+2 658.51 GBP</b><small>zatvoreno</small></div></div></div>${DISC}</section>
 <section>${photoBg(1, story)}<div><h1>Ovo je stiglo<br>u <em>grupu.</em></h1></div>
 ${shot('left:270px;top:385px;width:540px;transform:rotate(-2deg);padding-top:18px;background:linear-gradient(90deg,#33263a,#3a2e2c)!important', 'signal-skriveno')}${DISC.replace('<footer>', '<footer>Signal iz partnerske grupe. ')}</section>
-<section>${photoBg(2, story)}<div><h1>Neko je izašao<br><em>ranije.</em></h1></div>
-${shot('left:100px;top:430px;width:880px;transform:rotate(-1.5deg)', 'isti-trade-skriveno')}${DISC}</section>
-<section>${photoBg(3, story)}<div><h1>Šest tradeova.<br><em>Jedan dan.</em></h1></div>
-${shot('left:235px;top:380px;width:610px;transform:rotate(1.5deg)', 'historija-skriveno', 'historija-poruka')}${DISC}</section>
+<section>${photoBg(2, story)}<div><h1>Teško, ali<br><em>+113.46 $</em></h1></div>
+${shot('left:100px;top:430px;width:880px;transform:rotate(-1.5deg)', 'isti-trade')}${DISC}</section>
+<section>${photoBg(3, story)}<div><h1>Član u plusu<br><em>+294.03 $</em></h1></div>
+${shot('left:235px;top:380px;width:610px;transform:rotate(1.5deg)', 'historija', 'historija-poruka')}${DISC}</section>
 <section>${photoBg(4, story)}<div><h1>Najvažnija<br><em>poruka.</em></h1></div>
-${shot('left:100px;top:410px;width:880px;transform:rotate(1.5deg)', 'rizik-skriveno')}${DISC}</section>
+${shot('left:100px;top:410px;width:880px;transform:rotate(1.5deg)', 'rizik')}${DISC}</section>
 <section>${photoBg(5, story)}<div><h1>Kako je<br><em>završilo?</em></h1></div>
-${shot('left:80px;top:400px;width:430px;transform:rotate(-2.5deg)', 'otvorena2-skriveno')}
-${shot('right:80px;top:385px;width:405px;transform:rotate(2.5deg)', 'otvorena1-skriveno', 'otvorena1-poruka')}${DISC}</section>
+${shot('left:80px;top:400px;width:430px;transform:rotate(-2.5deg)', 'otvorena2')}
+${shot('right:80px;top:385px;width:405px;transform:rotate(2.5deg)', 'otvorena1', 'otvorena1-poruka')}${DISC}</section>
 <section>${photoBg(6, story)}<div><h1>Ostatak je<br><em>unutra.</em></h1>
 <div class="p big">5 dana besplatno.</div>
 ${story ? '<div class="go">Uđi<svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="#ffc130" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22C58 14 88 42 86 104M60 80L86 106L110 78"/></svg></div>' : '<div class="btn">Link je u bio</div>'}</div>${DISC}</section>`;
