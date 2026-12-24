@@ -113,10 +113,10 @@ footer{bottom:300px}`;
 const html = story => `<meta charset="utf-8"><style>${css}${story ? storyCss : ''}</style>
 <section>${photoBg(0, story)}<div><h1>Ti vidiš rezultat.<br><em>Članovi vide ulaz.</em></h1>
 <div class="p">Pogledaj jedan trejd iznutra:<br>plan, ulaz i vođenje.</div>
-<div class="row"><div>XAUUSD <s>sell 1.25</s><small>3627.76 → 3600.36</small></div><div><b>+2 658.51 GBP</b><small>još otvoreno, 22.12. u 08:26</small></div></div></div>${DISC}</section>
+<div class="row"><div>XAUUSD <s>sell 1.25</s><small>3627.76 → 3600, zatvoreno</small></div><div><b>+2 658.51 GBP</b><small>stanje 22.12. u 08:26</small></div></div></div>${DISC}</section>
 <section>${photoBg(1, story)}<div><h2>Ulaz, stop loss i cilj stižu<br><em>prije pokreta,</em> a ne kao<br>screenshot poslije njega.</h2><div class="note" style="margin-top:18px">Signal iz partnerske grupe, 21.12. u 15:54.</div></div>
 ${shot('left:60px;top:440px;width:462px;padding-top:18px;background:linear-gradient(90deg,#33263a,#3a2e2c)!important;transform:rotate(-2.5deg)', 'signal')}
-${shot('right:56px;top:500px;width:430px;transform:rotate(2.5deg)', 'trejd').replace(/<\/div>$/, '<p class="cap">Sutradan u 08:26: pozicija je još otvorena, rezultat nije konačan.</p></div>')}${DISC}</section>
+${shot('right:56px;top:500px;width:430px;transform:rotate(2.5deg)', 'trejd').replace(/<\/div>$/, '<p class="cap">Sutradan u 08:26. Trejd je zatim zatvoren na 3600.</p></div>')}${DISC}</section>
 <section>${photoBg(2, story)}<div><h2>Zatvoreni trejdovi<br><em>našeg člana.</em></h2></div>
 ${shot('left:210px;top:278px;width:660px;transform:rotate(-1.5deg)', 'historija', 'historija-poruka')}${DISC}</section>
 <section>${photoBg(3, story)}<div><h2>I kad smo u plusu,<br>pričamo o <em>riziku.</em></h2><div class="p">Poruka člana iz grupe:</div></div>
