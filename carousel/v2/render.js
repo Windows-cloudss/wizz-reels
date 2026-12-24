@@ -72,9 +72,9 @@ footer{position:absolute;left:84px;bottom:24px;font-size:18px;font-weight:500;co
 .row s{text-decoration:none;color:#ff6a55}
 .row b{color:#5b93ff}
 section>.card{position:absolute;width:440px;background:#1f1d27;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px #000c;font-size:28px}
-.photo{position:absolute;filter:brightness(1.05) contrast(1.08)}
-.photo.ispred{filter:brightness(.8) contrast(1.15) saturate(.8)}
-.photo.unutra{filter:brightness(.5) contrast(1.1)}
+.photo{position:absolute;filter:blur(5px) brightness(1.05) contrast(1.08)}
+.photo.ispred{filter:blur(5px) brightness(.8) contrast(1.15) saturate(.8)}
+.photo.unutra{filter:blur(5px) brightness(.5) contrast(1.1)}
 .photo.fade{-webkit-mask-image:linear-gradient(transparent,#000 32%)}
 section>.shade{position:absolute;inset:0;background:linear-gradient(#060505 0,#060505e0 24%,#06050566 48%,#06050500 62%,#06050530 82%,#060505cc)}
 .s{background:#000!important}
