@@ -1,6 +1,7 @@
 // node carousel/v2/render.js -> carousel/v2/1.png, 2.png (1080x1350)
 // Probni stil; pozadina i podaci su privremeni.
 const path = require('path');
+const fs = require('fs');
 const {chromium} = require('playwright');
 
 let s = 5;
@@ -57,6 +58,9 @@ const card = (cls, quote, txt, time) => `<div class="card ${cls}">
 <div class="ch"><svg viewBox="0 0 400 300">${chart(400, 300, 34, '#e8e8ea', '#c9a045')}</svg><i>TVOJ SCREENSHOT</i></div>
 <p>${txt}</p><div class="tm"><u>${time}</u></div></div>`;
 
+const pic = f => !fs.existsSync(path.join(__dirname, 'slike', f + '.jpg')) ? '' : `<img src="data:image/jpeg;base64,${fs.readFileSync(path.join(__dirname, 'slike', f + '.jpg')).toString('base64')}">`;
+const shot = (style, ...f) => `<div class="card s" style="${style}">${f.map(pic).join('')}</div>`;
+
 const css = `*{box-sizing:border-box;margin:0}
 body{width:1080px;font-family:Inter;color:#f6f5f2}
 section{position:relative;width:1080px;height:1350px;overflow:hidden;padding:96px 84px}
@@ -73,6 +77,9 @@ footer{position:absolute;left:84px;bottom:44px;font-size:21px;color:#b9b2a6}
 .row s{text-decoration:none;color:#ff6a55}
 .row b{color:#5b93ff}
 section>.card{position:absolute;width:440px;background:#1f1d27;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px #000c;font-size:28px}
+.s{background:#000!important}
+.s img{display:block;width:100%}
+.note{font-weight:500;font-size:32px;line-height:1.4;color:#e4dfd5}
 .a{left:66px;top:455px;transform:rotate(-3.5deg)}
 .b{right:66px;top:535px;transform:rotate(3deg)}
 .q{margin:18px;padding:10px 16px;border-left:5px solid #ffc130;background:#ffc1301c;border-radius:8px}
@@ -91,7 +98,14 @@ const html = `<meta charset="utf-8"><style>${css}</style>
 <div class="row"><div>XAUUSD <s>sell 0.00</s><small>0000.00 → 0000.00</small></div><div><b>0 000.00</b><small>datum i vrijeme</small></div></div></div>${DISC}</section>
 <section>${bg}<div><h2>Ulaz, stop loss i cilj stižu<br><em>prije pokreta,</em> a ne kao<br>screenshot poslije njega.</h2></div>
 ${card('a', 'Analiza i ulaz', 'Tvoja poruka kad ulaziš u trejd', '00:00')}
-${card('b', 'Isti trejd', 'Tvoja poruka kad se trejd zatvori', '00:00')}${DISC}</section>`;
+${card('b', 'Isti trejd', 'Tvoja poruka kad se trejd zatvori', '00:00')}${DISC}</section>
+<section>${bg}<div><h2>Zatvoreni trejdovi<br><em>našeg člana.</em></h2></div>
+${shot('left:210px;top:278px;width:660px;transform:rotate(-1.5deg)', 'historija', 'historija-poruka')}${DISC}</section>
+<section>${bg}<div><h2>I kad smo u plusu,<br>pričamo o <em>riziku.</em></h2><div class="p">Poruka člana iz grupe:</div></div>
+${shot('left:100px;top:425px;width:880px;transform:rotate(1.5deg)', 'rizik')}${DISC}</section>
+<section>${bg}<div><h2>Plan se prati i <em>dok<br>je trejd otvoren.</em></h2><div class="note" style="margin-top:22px">Pozicije su bile otvorene u trenutku slanja,<br>pa ovo nisu konačni rezultati.</div></div>
+${shot('left:70px;top:415px;width:445px;transform:rotate(-2.5deg)', 'otvorena2')}
+${shot('right:70px;top:395px;width:425px;transform:rotate(2.5deg)', 'otvorena1', 'otvorena1-poruka')}${DISC}</section>`;
 
 (async () => {
   const b = await chromium.launch();
