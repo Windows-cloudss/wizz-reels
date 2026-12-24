@@ -63,34 +63,49 @@ const shot = (style, ...f) => `<div class="card s" style="${style}">${f.map(pic)
 
 const css = `*{box-sizing:border-box;margin:0}
 body{width:1080px;font-family:Inter;color:#f6f5f2}
-section{position:relative;width:1080px;height:1350px;overflow:hidden;padding:96px 84px}
+section{position:relative;background:#060505;width:1080px;height:1350px;overflow:hidden;padding:96px 84px}
 .bg{position:absolute;inset:0}
 section>div{position:relative}
 h1{font:800 88px/1.08 'Inter Display',Inter;letter-spacing:-3px}
 h2{font:800 66px/1.14 'Inter Display',Inter;letter-spacing:-2px}
 em{font-style:normal;color:#ffc130}
 .p{font-weight:600;font-size:42px;line-height:1.35;letter-spacing:-.8px;margin-top:30px}
-footer{position:absolute;left:84px;bottom:44px;font-size:21px;color:#b9b2a6}
+footer{position:absolute;left:84px;bottom:44px;font-size:23px;font-weight:500;color:#f1ede6;text-shadow:0 0 10px #000,0 0 4px #000}
 .row{margin-top:56px;background:#050506f2;border:1px solid #2b2824;border-left:7px solid #3fae5a;border-radius:16px;padding:26px 32px;display:flex;justify-content:space-between;font-size:36px;font-weight:600}
 .row small{display:block;font-size:27px;font-weight:400;color:#a7a7ad;margin-top:10px}
 .row>div:last-child{text-align:right}
 .row s{text-decoration:none;color:#ff6a55}
 .row b{color:#5b93ff}
 section>.card{position:absolute;width:440px;background:#1f1d27;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px #000c;font-size:28px}
+.photo{position:absolute;filter:brightness(1.05) contrast(1.08)}
+.photo.ispred{filter:brightness(.8) contrast(1.15) saturate(.8)}
+.photo.unutra{filter:brightness(.5) contrast(1.1)}
+.photo.fade{-webkit-mask-image:linear-gradient(transparent,#000 32%)}
+section>.shade{position:absolute;inset:0;background:linear-gradient(#060505 0,#060505e0 24%,#06050566 48%,#06050500 62%,#06050530 82%,#060505cc)}
 .s{background:#000!important}
 .s img{display:block;width:100%}
+.btn{display:inline-block;margin-top:36px;background:#ffc130;color:#121212;font:800 42px Inter;padding:22px 44px;border-radius:60px}
 .note{font-weight:500;font-size:32px;line-height:1.4;color:#e4dfd5}
 .a{left:66px;top:455px;transform:rotate(-3.5deg)}
 .b{right:66px;top:535px;transform:rotate(3deg)}
 .q{margin:18px;padding:10px 16px;border-left:5px solid #ffc130;background:#ffc1301c;border-radius:8px}
 .q b{display:block;color:#ffc130;font-size:25px}
 .q span{font-size:25px}
-.ch{position:relative;background:#11131c;height:330px}
+.ch{position:relative;background:#11131c;height:210px}
 .ch svg{width:100%;height:100%;opacity:.45}
 .ch i{position:absolute;inset:0;display:grid;place-items:center;font:700 28px Inter;color:#fff}
 .card p{padding:18px 22px 4px;line-height:1.35}
 .tm{text-align:right;padding:4px 26px 22px;color:#b8b5c4;font-size:25px}
 .tm u{text-decoration:none;display:inline-block;border:5px solid #ffc130;border-radius:50%;padding:7px 18px}`;
+
+// Pozadine po slajdu: [foto, sirina i top za 4:5, sirina i top za story]. Bez fotografije ostaje crtana pozadina.
+const PHOTOS = [['noc', 1080, -240, 1080, 0], ['ispred', 1080, 320, 1316, 400], ['unutra', 1080, 0, 1440, 0], ['ispred', 1080, 320, 1316, 480], ['noc', 1080, 0, 1080, 270], ['ispred', 1080, 190, 1316, 270]];
+function photoBg(i, story) {
+  const [n, w45, t45, wS, tS] = PHOTOS[i], f = path.join(__dirname, 'slike', `foto-${n}.jpg`);
+  if (!fs.existsSync(f)) return bg;
+  const w = story ? wS : w45, top = story ? tS : t45, fade = top > 0 ? 'fade' : '';
+  return `<img class="photo ${n} ${fade}" style="width:${w}px;left:${(1080 - w) / 2}px;top:${top}px" src="data:image/jpeg;base64,${fs.readFileSync(f).toString('base64')}"><div class="shade"></div>`;
+}
 
 // Story 9:16: vrh i dno ostaju slobodni za Instagram interfejs.
 const storyCss = `section{height:1920px;padding-top:280px;background:#0a0807}
@@ -100,19 +115,22 @@ section:has(.card~.card)>.card{margin-top:215px;scale:1}
 footer{bottom:300px}`;
 
 const html = story => `<meta charset="utf-8"><style>${css}${story ? storyCss : ''}</style>
-<section>${bg}<div><h1>Ti vidiš rezultat.<br><em>Članovi vide ulaz.</em></h1>
+<section>${photoBg(0, story)}<div><h1>Ti vidiš rezultat.<br><em>Članovi vide ulaz.</em></h1>
 <div class="p">Pogledaj kako jedan trejd izgleda<br>iznutra, od analize do zatvaranja.</div>
 <div class="row"><div>XAUUSD <s>sell 0.00</s><small>0000.00 → 0000.00</small></div><div><b>0 000.00</b><small>datum i vrijeme</small></div></div></div>${DISC}</section>
-<section>${bg}<div><h2>Ulaz, stop loss i cilj stižu<br><em>prije pokreta,</em> a ne kao<br>screenshot poslije njega.</h2></div>
+<section>${photoBg(1, story)}<div><h2>Ulaz, stop loss i cilj stižu<br><em>prije pokreta,</em> a ne kao<br>screenshot poslije njega.</h2></div>
 ${card('a', 'Analiza i ulaz', 'Tvoja poruka kad ulaziš u trejd', '00:00')}
 ${card('b', 'Isti trejd', 'Tvoja poruka kad se trejd zatvori', '00:00')}${DISC}</section>
-<section>${bg}<div><h2>Zatvoreni trejdovi<br><em>našeg člana.</em></h2></div>
+<section>${photoBg(2, story)}<div><h2>Zatvoreni trejdovi<br><em>našeg člana.</em></h2></div>
 ${shot('left:210px;top:278px;width:660px;transform:rotate(-1.5deg)', 'historija', 'historija-poruka')}${DISC}</section>
-<section>${bg}<div><h2>I kad smo u plusu,<br>pričamo o <em>riziku.</em></h2><div class="p">Poruka člana iz grupe:</div></div>
+<section>${photoBg(3, story)}<div><h2>I kad smo u plusu,<br>pričamo o <em>riziku.</em></h2><div class="p">Poruka člana iz grupe:</div></div>
 ${shot('left:100px;top:425px;width:880px;transform:rotate(1.5deg)', 'rizik')}${DISC}</section>
-<section>${bg}<div><h2>Plan se prati i <em>dok<br>je trejd otvoren.</em></h2><div class="note" style="margin-top:22px">Pozicije su bile otvorene u trenutku slanja,<br>pa ovo nisu konačni rezultati.</div></div>
+<section>${photoBg(4, story)}<div><h2>Plan se prati i <em>dok<br>je trejd otvoren.</em></h2><div class="note" style="margin-top:22px">Pozicije su bile otvorene u trenutku slanja,<br>pa ovo nisu konačni rezultati.</div></div>
 ${shot('left:70px;top:415px;width:445px;transform:rotate(-2.5deg)', 'otvorena2')}
-${shot('right:70px;top:395px;width:425px;transform:rotate(2.5deg)', 'otvorena1', 'otvorena1-poruka')}${DISC}</section>`;
+${shot('right:70px;top:395px;width:425px;transform:rotate(2.5deg)', 'otvorena1', 'otvorena1-poruka')}${DISC}</section>
+<section>${photoBg(5, story)}<div><h1>Probaj VIP<br><em>5 dana besplatno.</em></h1>
+<div class="p">Uđi, prati i procijeni.</div>
+${story ? '<div class="p">Klikni na link ispod:</div>' : '<div class="btn">Link u bio</div>'}</div>${DISC}</section>`;
 
 (async () => {
   const b = await chromium.launch();
