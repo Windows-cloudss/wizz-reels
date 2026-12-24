@@ -1,0 +1,104 @@
+// node carousel/v2/render.js -> carousel/v2/1.png, 2.png (1080x1350)
+// Probni stil; pozadina i podaci su privremeni.
+const path = require('path');
+const {chromium} = require('playwright');
+
+let s = 5;
+const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+
+// Ukrasni grafikon, nije prikaz stvarnog trejda.
+function chart(w, h, n, up, dn) {
+  let y = h * 0.35, o = '';
+  const cw = w / n;
+  for (let i = 0; i < n; i++) {
+    const d = (R() - 0.5) * h * 0.22 + (h * 0.5 - y) * 0.12, a = y, b = y + d;
+    y = b;
+    const c = b < a ? up : dn;
+    o += `<path d="M${(i + 0.5) * cw} ${Math.min(a, b) - R() * h * 0.06}V${Math.max(a, b) + R() * h * 0.06}" stroke="${c}" stroke-width="${cw * 0.12}"/>`;
+    o += `<rect x="${(i + 0.2) * cw}" y="${Math.min(a, b)}" width="${cw * 0.6}" height="${Math.abs(d) + 2}" fill="${c}"/>`;
+  }
+  return o;
+}
+
+const lights = ['#ffb24a', '#ffd9a0', '#ff8a3a', '#fff0d0', '#7fa8d8'];
+const bokeh = Array.from({length: 85}, () => {
+  const x = R() * 1080, y = 560 + R() * 370, r = 5 + R() * 20, c = lights[Math.floor(R() * 5)];
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${0.12 + R() * 0.4}"/>`;
+}).join('');
+
+const monitor = (x, y, w, h, sk) => `<g transform="translate(${x} ${y}) skewY(${sk})">
+<rect x="-12" y="-12" width="${w + 24}" height="${h + 24}" rx="8" fill="#050506"/>
+<rect width="${w}" height="${h}" fill="#0c1424"/>${chart(w, h, 26, '#d9b25a', '#6d7a90')}
+<rect x="${w / 2 - 25}" y="${h + 12}" width="50" height="90" fill="#050506"/></g>`;
+
+const bg = `<svg class="bg" viewBox="0 0 1080 1350"><defs>
+<filter id="b1"><feGaussianBlur stdDeviation="3.5"/></filter>
+<filter id="b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="b3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
+<filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .35 0 0 0 -.1"/></filter>
+<linearGradient id="d" x2="0" y2="1"><stop stop-color="#070605"/><stop offset=".42" stop-color="#070605" stop-opacity=".88"/><stop offset=".68" stop-color="#070605" stop-opacity=".12"/><stop offset="1" stop-color="#070605" stop-opacity=".72"/></linearGradient>
+<linearGradient id="t" x2="0" y2="1"><stop stop-color="#4a2f17"/><stop offset="1" stop-color="#0c0806"/></linearGradient></defs>
+<rect width="1080" height="1350" fill="#0d0b0d"/>
+<ellipse cx="540" cy="900" rx="620" ry="170" fill="#8a4a16" opacity=".55" filter="url(#b3)"/>
+<g filter="url(#b1)">${bokeh}</g>
+<rect x="342" y="480" width="20" height="520" fill="#050505" filter="url(#b2)"/>
+<rect x="732" y="480" width="20" height="520" fill="#050505" filter="url(#b2)"/>
+<rect y="1165" width="1080" height="190" fill="url(#t)"/>
+<g filter="url(#b1)">${monitor(70, 880, 440, 230, 3)}${monitor(570, 903, 440, 230, -3)}</g>
+<ellipse cx="290" cy="1215" rx="260" ry="22" fill="#d9a550" opacity=".3" filter="url(#b2)"/>
+<ellipse cx="790" cy="1215" rx="260" ry="22" fill="#d9a550" opacity=".3" filter="url(#b2)"/>
+<rect width="1080" height="1350" fill="url(#d)"/>
+<rect width="1080" height="1350" filter="url(#n)" opacity=".16"/></svg>`;
+
+const DISC = '<footer>Edukativni sadržaj, nije finansijski savjet. Prošli rezultati ne garantuju buduće.</footer>';
+
+const card = (cls, quote, txt, time) => `<div class="card ${cls}">
+<div class="q"><b>Wizz Trading · VIP</b><span>${quote}</span></div>
+<div class="ch"><svg viewBox="0 0 400 300">${chart(400, 300, 34, '#e8e8ea', '#c9a045')}</svg><i>TVOJ SCREENSHOT</i></div>
+<p>${txt}</p><div class="tm"><u>${time}</u></div></div>`;
+
+const css = `*{box-sizing:border-box;margin:0}
+body{width:1080px;font-family:Inter;color:#f6f5f2}
+section{position:relative;width:1080px;height:1350px;overflow:hidden;padding:96px 84px}
+.bg{position:absolute;inset:0}
+section>div{position:relative}
+h1{font:800 88px/1.08 'Inter Display',Inter;letter-spacing:-3px}
+h2{font:800 66px/1.14 'Inter Display',Inter;letter-spacing:-2px}
+em{font-style:normal;color:#ffc130}
+.p{font-weight:600;font-size:42px;line-height:1.35;letter-spacing:-.8px;margin-top:30px}
+footer{position:absolute;left:84px;bottom:44px;font-size:21px;color:#b9b2a6}
+.row{margin-top:56px;background:#050506f2;border:1px solid #2b2824;border-left:7px solid #3fae5a;border-radius:16px;padding:26px 32px;display:flex;justify-content:space-between;font-size:36px;font-weight:600}
+.row small{display:block;font-size:27px;font-weight:400;color:#a7a7ad;margin-top:10px}
+.row>div:last-child{text-align:right}
+.row s{text-decoration:none;color:#ff6a55}
+.row b{color:#5b93ff}
+section>.card{position:absolute;width:440px;background:#1f1d27;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px #000c;font-size:28px}
+.a{left:66px;top:455px;transform:rotate(-3.5deg)}
+.b{right:66px;top:535px;transform:rotate(3deg)}
+.q{margin:18px;padding:10px 16px;border-left:5px solid #ffc130;background:#ffc1301c;border-radius:8px}
+.q b{display:block;color:#ffc130;font-size:25px}
+.q span{font-size:25px}
+.ch{position:relative;background:#11131c;height:330px}
+.ch svg{width:100%;height:100%;opacity:.45}
+.ch i{position:absolute;inset:0;display:grid;place-items:center;font:700 28px Inter;color:#fff}
+.card p{padding:18px 22px 4px;line-height:1.35}
+.tm{text-align:right;padding:4px 26px 22px;color:#b8b5c4;font-size:25px}
+.tm u{text-decoration:none;display:inline-block;border:5px solid #ffc130;border-radius:50%;padding:7px 18px}`;
+
+const html = `<meta charset="utf-8"><style>${css}</style>
+<section>${bg}<div><h1>Ti vidiš rezultat.<br><em>Članovi vide ulaz.</em></h1>
+<div class="p">Pogledaj kako jedan trejd izgleda<br>iznutra, od analize do zatvaranja.</div>
+<div class="row"><div>XAUUSD <s>sell 0.00</s><small>0000.00 → 0000.00</small></div><div><b>0 000.00</b><small>datum i vrijeme</small></div></div></div>${DISC}</section>
+<section>${bg}<div><h2>Ulaz, stop loss i cilj stižu<br><em>prije pokreta,</em> a ne kao<br>screenshot poslije njega.</h2></div>
+${card('a', 'Analiza i ulaz', 'Tvoja poruka kad ulaziš u trejd', '00:00')}
+${card('b', 'Isti trejd', 'Tvoja poruka kad se trejd zatvori', '00:00')}${DISC}</section>`;
+
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({viewport: {width: 1080, height: 1350}});
+  await p.setContent(html);
+  await p.evaluate(() => document.fonts.ready);
+  let i = 0;
+  for (const e of await p.$$('section')) await e.screenshot({path: path.join(__dirname, `${++i}.png`)});
+  await b.close();
+})();
